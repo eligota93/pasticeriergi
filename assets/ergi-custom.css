@@ -346,6 +346,30 @@
   }
 }
 
+/* Four new professional cake photographs in the unified showroom. */
+.creation-grid.has-featured [data-showroom-professional="1"],
+.creation-grid.has-featured [data-showroom-professional="4"]{
+  grid-column:span 7;
+  height:560px;
+}
+.creation-grid.has-featured [data-showroom-professional="2"],
+.creation-grid.has-featured [data-showroom-professional="3"]{
+  grid-column:span 5;
+  height:560px;
+}
+.creation-grid [data-showroom-professional] img{
+  object-position:center;
+}
+@media(width<=800px){
+  .creation-grid.has-featured [data-showroom-professional]{
+    grid-column:auto;
+    height:auto;
+  }
+  .creation-grid [data-showroom-professional] img{
+    aspect-ratio:3/4;
+  }
+}
+
 /* Final section flow and one consolidated showroom. */
 .archive{display:none!important}
 .hero,.spoon,.crepe-section,.coffee-section,.marquee-section,

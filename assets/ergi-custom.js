@@ -200,17 +200,16 @@
 /* Keep the new fondant photo first in the showroom, including after React
    hydration replaces the server-rendered gallery. */
 (() => {
-  const openFeaturedImage = () => {
+  const openShowroomImage = (src, alt) => {
     let lightbox = document.querySelector('.ergi-feature-lightbox');
     if (!lightbox) {
       lightbox = document.createElement('div');
       lightbox.className = 'ergi-feature-lightbox';
       lightbox.setAttribute('role', 'dialog');
       lightbox.setAttribute('aria-modal', 'true');
-      lightbox.setAttribute('aria-label', 'Fondant me akullore');
       lightbox.innerHTML = `
         <button type="button" aria-label="Mbyll fotografinë">×</button>
-        <img src="./assets/showroom-fondant-icecream.png" alt="Fondant me akullore dhe fruta pylli"/>`;
+        <img src="" alt=""/>`;
       lightbox.addEventListener('click', (event) => {
         if (event.target === lightbox || event.target.tagName === 'BUTTON') {
           lightbox.classList.remove('is-open');
@@ -219,10 +218,37 @@
       });
       document.body.appendChild(lightbox);
     }
+    const image = lightbox.querySelector('img');
+    image.src = src;
+    image.alt = alt;
+    lightbox.setAttribute('aria-label', alt);
     lightbox.classList.add('is-open');
     document.body.style.overflow = 'hidden';
     lightbox.querySelector('button').focus();
   };
+
+  const professionalCakes = [
+    {
+      src: './assets/showroom-professional-berry-cake.webp',
+      alt: 'Tortë rozë me fruta pylli dhe mesazh të punuar me dorë',
+      label: 'Tortë me fruta pylli'
+    },
+    {
+      src: './assets/showroom-professional-rose-cakes.webp',
+      alt: 'Dy torta elegante me krem të bardhë dhe trëndafila',
+      label: 'Torta elegante me trëndafila'
+    },
+    {
+      src: './assets/showroom-professional-floral-cake.webp',
+      alt: 'Tortë ceremoniale me trëndafila të kuq dhe zambakë',
+      label: 'Tortë ceremoniale me lule'
+    },
+    {
+      src: './assets/showroom-professional-event-cake.webp',
+      alt: 'Tortë e bardhë festive në një ambient eventi',
+      label: 'Tortë eventesh'
+    }
+  ];
 
   const addFeaturedShowroomImage = () => {
     const grid = document.querySelector('.showroom .creation-grid');
@@ -237,9 +263,29 @@
       featured.innerHTML = `
         <img src="./assets/showroom-fondant-icecream.png" alt="Fondant me akullore dhe fruta pylli"/>
         <span><small>01</small>Fondant me akullore</span>`;
-      featured.addEventListener('click', openFeaturedImage);
+      featured.addEventListener('click', () =>
+        openShowroomImage(
+          './assets/showroom-fondant-icecream.png',
+          'Fondant me akullore dhe fruta pylli'
+        )
+      );
       grid.prepend(featured);
     }
+
+    professionalCakes.forEach((item, index) => {
+      const key = String(index + 1);
+      if (grid.querySelector(`[data-showroom-professional="${key}"]`)) return;
+
+      const card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'creation-card professional-cake-card';
+      card.dataset.showroomProfessional = key;
+      card.innerHTML = `
+        <img src="${item.src}" alt="${item.alt}" loading="lazy" decoding="async"/>
+        <span><small></small>${item.label}</span>`;
+      card.addEventListener('click', () => openShowroomImage(item.src, item.alt));
+      grid.appendChild(card);
+    });
 
     grid.classList.add('has-featured');
     Array.from(grid.querySelectorAll(':scope > .creation-card')).forEach((card, index) => {
